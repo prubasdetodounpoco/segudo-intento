@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres volver conmigo?</title>
+    <style>
+        /* Estilos CSS aquí */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe0f0;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 30px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+        h1 {
+            color: #ff69b4;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        .image-container {
+            margin-bottom: 30px;
+        }
+        .image-container img {
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        #yesBtn {
+            background-color: #a8e6cf;
+            color: white;
+            box-shadow: 0 5px 15px rgba(168, 230, 207, 0.4);
+            animation: pulse-green 1.5s infinite alternate;
+        }
+        #yesBtn:hover {
+            transform: scale(1.05);
+            background-color: #8ed6bb;
+        }
+        #noBtn {
+            background-color: #ff8a80;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 138, 128, 0.4);
+            animation: pulse-red 1.5s infinite alternate;
+        }
+        #noBtn:hover {
+            transform: scale(1.05);
+            background-color: #ff6b60;
+        }
+
+        @keyframes pulse-green {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+        @keyframes pulse-red {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 2em;
+            pointer-events: none;
+            animation: floatHeart 8s infinite ease-in-out;
+            opacity: 0;
+            z-index: 5;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            20% { opacity: 1; transform: translateY(-50px) scale(1); }
+            80% { opacity: 1; transform: translateY(-300px) scale(1.2); }
+            100% { transform: translateY(-400px) scale(0); opacity: 0; }
+        }
+        /* El @keyframes floatHeartHappy se añade dinámicamente por JS */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¿Quieres volver conmigo?</h1>
+        <div class="image-container">
+            <img src="https://i.ibb.co/L9d2k7L/ositos-enamorados.png" alt="Ositos enamorados">
+        </div>
+        <div class="buttons">
+            <button id="yesBtn" onclick="handleYes()">Sí</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // Lógica JavaScript aquí
+        let noCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const image = document.querySelector('.image-container img');
+
+        const phrases = [
+            "¿Estás segura?", "¿De verdad?", "Piénsalo bien...", "Mi corazón se rompe un poquito",
+            "No seas así...", "¡Por favor!", "¡No me dejes solo!", "Una última oportunidad...",
+            "¿No crees que podríamos intentarlo de nuevo?", "Te extraño mucho...",
+            "Sería tan feliz si dijeras sí", "¡No te arrepentirás!", "Solo di sí, por favor",
+            "¡Dame otra oportunidad!", "¿Y si cambiamos de opinión?"
+        ];
+
+        const initialYesPadding = 15;
+        const initialNoPadding = 15;
+        const paddingIncrement = 10;
+        const paddingDecrement = 5;
+        const minNoPadding = 5;
+
+        function handleNo() {
+            noCount++;
+            noBtn.textContent = (noCount <= phrases.length) ? phrases[noCount - 1] : phrases[phrases.length - 1] + " (¡insisto!)";
+
+            // Aumentar el tamaño del botón 'Sí'
+            const currentYesPadding = parseInt(yesBtn.style.paddingTop || initialYesPadding);
+            yesBtn.style.padding = `${currentYesPadding + paddingIncrement}px ${currentYesPadding + paddingIncrement * 2}px`;
+            yesBtn.style.fontSize = `${1.2 + noCount * 0.1}em`;
+
+            // Disminuir el tamaño del botón 'No'
+            const currentNoPadding = parseInt(noBtn.style.paddingTop || initialNoPadding);
+            const newNoPadding = Math.max(minNoPadding, currentNoPadding - paddingDecrement);
+            noBtn.style.padding = `${newNoPadding}px ${newNoPadding * 2}px`;
+            noBtn.style.fontSize = `${Math.max(0.8, 1.2 - noCount * 0.05)}em`;
+
+            // Cambiar imagen según el contador de "no" (usando un switch para mejor legibilidad)
+            switch (noCount) {
+                case 1:
+                    image.src = "https://i.ibb.co/k2c5g97/triste.png";
+                    image.alt = "Osito triste";
+                    break;
+                case 5:
+                    image.src = "https://i.ibb.co/hL7g6Fh/desesperado.png";
+                    image.alt = "Osito desesperado";
+                    break;
+                case 10:
+                    image.src = "https://i.ibb.co/q7XJ159/llorando.png";
+                    image.alt = "Osito llorando";
+                    break;
+            }
+            createHearts();
+        }
+
+        function handleYes() {
+            alert("¡Sabía que dirías que sí! ¡Te amo! ❤️");
+            document.querySelector('.container h1').textContent = "¡GRACIAS! ¡Sabía que dirías que sí! ❤️";
+            document.querySelector('.buttons').innerHTML = "";
+            image.src = "https://i.ibb.co/VMyhVwJ/feliz.png";
+            image.alt = "Osito muy feliz";
+
+            for (let i = 0; i < 20; i++) {
+                createHearts(true);
+            }
+        }
+
+        function createHearts(isHappy = false) {
+            const heart = document.createElement('span');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+
+            const startX = Math.random() * window.innerWidth;
+            const startY = window.innerHeight;
+
+            heart.style.left = `${startX}px`;
+            heart.style.top = `${startY}px`;
+            heart.style.animationDuration = `${Math.random() * 5 + 3}s`;
+            heart.style.animationDelay = `${Math.random() * 0.5}s`;
+
+            if (isHappy) {
+                heart.style.fontSize = `${Math.random() * 3 + 1.5}em`;
+                heart.style.animation = `floatHeartHappy ${Math.random() * 8 + 4}s infinite ease-out`;
+            }
+
+            document.body.appendChild(heart);
+            heart.addEventListener('animationend', () => heart.remove());
+        }
+
+        // Animación para corazones de felicidad (se añade una sola vez al cargar)
+        const styleSheet = document.createElement("style");
+        styleSheet.type = "text/css";
+        styleSheet.innerText = `
+            @keyframes floatHeartHappy {
+                0% { transform: translateY(0) scale(0); opacity: 0; }
+                10% { opacity: 1; transform: translateY(-50px) scale(1); }
+                90% { opacity: 0.8; transform: translateY(-${window.innerHeight * 0.8}px) scale(1.5); }
+                100% { transform: translateY(-${window.innerHeight}px) scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+
+        // Generar algunos corazones iniciales
+        for (let i = 0; i < 5; i++) {
+            createHearts();
+        }
+
+        // Precargar imágenes
+        const preloadImages = [
+            "https://i.ibb.co/L9d2k7L/ositos-enamorados.png", "https://i.ibb.co/k2c5g97/triste.png",
+            "https://i.ibb.co/hL7g6Fh/desesperado.png", "https://i.ibb.co/q7XJ159/llorando.png",
+            "https://i.ibb.co/VMyhVwJ/feliz.png"
+        ];
+        preloadImages.forEach(url => new Image().src = url);
+    </script>
+</body>
+</html>
